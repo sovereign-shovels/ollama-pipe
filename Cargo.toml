@@ -1,0 +1,28 @@
+[package]
+name = "ollama-pipe"
+version = "0.1.0"
+edition = "2021"
+authors = ["Sovereign Shovels <github.com/sovereign-shovels>"]
+license = "Apache-2.0"
+description = "Unix pipes for local LLMs. cat file | opipe summarize"
+repository = "https://github.com/sovereign-shovels/ollama-pipe"
+
+[dependencies]
+tokio = { version = "1", features = ["full", "io-util"] }
+reqwest = { version = "0.12", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+sha2 = "0.10"
+hex = "0.4"
+rusqlite = { version = "0.32", features = ["bundled"] }
+clap = { version = "4", features = ["derive"] }
+
+[[bin]]
+name = "opipe"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
